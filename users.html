@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import breadcrumb, status_badge %}
+{% block content %}
+{{ breadcrumb([{'label':'Dashboard','href':url_for('dashboard')},{'label':'Administration'},{'label':'Users & roles'}]) }}
+<div class="page-heading"><div><h1>Users & roles</h1><p>Manage workspace access by assigning a role to each team member.</p></div><button class="button button-primary" type="button" disabled title="Connect an identity provider to add users">＋ Invite user</button></div>
+<div class="table-wrap">
+  <table class="mobile-cards">
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Access</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Name">Alex Morgan</td><td data-label="Email">alex@northstar.example</td><td data-label="Role">Company Administrator</td><td data-label="Access">{{ status_badge('Completed') }}</td></tr>
+      <tr><td data-label="Name">Priya Nair</td><td data-label="Email">priya@northstar.example</td><td data-label="Role">Project Manager</td><td data-label="Access">{{ status_badge('Completed') }}</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="help-text">These are sample records. Enforce authorization in the application and verify access on the server for every protected action.</p>
+{% endblock %}

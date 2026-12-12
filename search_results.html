@@ -1,0 +1,5 @@
+{% if query %}
+  {% if matches %}
+    {% for match in matches %}<a href="{{ url_for('project_detail', project_id=1) }}">{{ match }}</a>{% endfor %}
+  {% else %}<p>No matches found for “{{ query }}”.</p>{% endif %}
+{% endif %}

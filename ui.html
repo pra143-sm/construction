@@ -1,0 +1,32 @@
+{% macro kpi_card(label, value, note='', icon='▦') -%}
+<article class="card kpi-card">
+  <div class="kpi-top"><span>{{ label }}</span><span aria-hidden="true">{{ icon }}</span></div>
+  <div class="kpi-value">{{ value }}</div>
+  {% if note %}<div class="kpi-note">{{ note }}</div>{% endif %}
+</article>
+{%- endmacro %}
+
+{% macro status_badge(status) -%}
+{% set styles = {'In Progress':'info', 'Planning':'neutral', 'On Hold':'warning', 'Completed':'success', 'Open':'danger', 'In Review':'warning', 'Resolved':'success'} %}
+<span class="status status-{{ styles.get(status, 'neutral') }}">{{ status }}</span>
+{%- endmacro %}
+
+{% macro empty_state(message, cta_label='', cta_href='#') -%}
+<div class="empty-state">
+  <p>{{ message }}</p>
+  {% if cta_label %}<a class="button button-primary" href="{{ cta_href }}">{{ cta_label }}</a>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro flash_toast(message, category='info') -%}
+<div class="toast toast-{{ category }}" role="status">{{ message }}</div>
+{%- endmacro %}
+
+{% macro breadcrumb(items) -%}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  {% for item in items %}
+    {% if not loop.first %}<span aria-hidden="true">›</span>{% endif %}
+    {% if item.href %}<a href="{{ item.href }}">{{ item.label }}</a>{% else %}<span aria-current="page">{{ item.label }}</span>{% endif %}
+  {% endfor %}
+</nav>
+{%- endmacro %}

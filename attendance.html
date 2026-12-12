@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import breadcrumb %}
+{% block content %}
+{{ breadcrumb([{'label':'Dashboard','href':url_for('dashboard')},{'label':'North site'},{'label':'Attendance'}]) }}
+<div class="page-heading"><div><h1>Daily attendance</h1><p>Tap one status for each worker. Changes are saved when you submit.</p></div><span class="company-pill">{{ today|default('Today') }} · North site</span></div>
+<form method="post" class="stack">
+  {% for worker in workers %}
+  <article class="card worker-card">
+    <div class="page-heading" style="margin-bottom:.75rem"><div><strong>{{ worker.name }}</strong><div class="muted">{{ worker.trade }}</div></div></div>
+    <input type="hidden" name="worker_id" value="{{ worker.id }}">
+    <fieldset class="field" style="border:0;padding:0;margin:0">
+      <legend class="field-label">Attendance status <span class="required">*</span></legend>
+      <div class="radio-pills">
+        {% for status in ['Present','Absent','Half-Day'] %}
+        <label class="radio-pill"><input type="radio" name="attendance_status" value="{{ status }}" required hx-post="{{ url_for('check_duplicate_attendance') }}" hx-trigger="change" hx-include="closest article" hx-target="#attendance-check-{{ worker.id }}" hx-swap="innerHTML"><span>{{ status }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <div id="attendance-check-{{ worker.id }}" aria-live="polite" style="margin-top:.75rem"></div>
+  </article>
+  {% endfor %}
+  <div><button class="button button-primary" type="submit">Save attendance</button></div>
+</form>
+{% endblock %}

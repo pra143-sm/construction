@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import breadcrumb %}
+{% block content %}
+{{ breadcrumb([{'label':'Dashboard','href':url_for('dashboard')},{'label':'Reports'}]) }}
+<div class="page-heading"><div><h1>Reports</h1><p>Filter project performance and financial summaries.</p></div><div class="form-actions"><a class="button button-secondary" href="{{ url_for('report_export', format_name='pdf') }}">Export PDF</a><a class="button button-info" href="{{ url_for('report_export', format_name='excel') }}">Export Excel</a></div></div>
+<section class="card stack">
+  <form class="inline-form" hx-get="{{ url_for('report_filter') }}" hx-target="#report-results" hx-trigger="change, submit" hx-swap="innerHTML">
+    <div class="field"><label for="project-filter">Project</label><select id="project-filter" name="project"><option>All projects</option><option>Metro Phase II</option></select></div>
+    <div class="field"><label for="site-filter">Site</label><select id="site-filter" name="site"><option>All sites</option><option>North site</option></select></div>
+    <div class="field"><label for="from-date">From</label><input id="from-date" name="from_date" type="date"></div>
+    <div class="field"><label for="to-date">To</label><input id="to-date" name="to_date" type="date"></div>
+    <div class="field"><label for="report-type">Report type</label><select id="report-type" name="report_type"><option>Project summary</option><option>Expense summary</option><option>Site progress</option></select></div>
+    <button class="button button-primary" type="submit">Apply filters</button>
+  </form>
+  <div id="report-results" hx-get="{{ url_for('report_filter') }}" hx-trigger="load" hx-swap="innerHTML"><p class="muted">Loading report…</p></div>
+</section>
+{% if current_user.role == 'company_administrator' %}
+<section class="card" style="margin-top:1rem"><h2 class="card-title">Database backup & restore</h2><p class="muted">For this demo, connect a protected backup service and verify restore procedures before enabling these actions.</p><a class="button button-secondary" href="{{ url_for('admin_backup') }}">Open backup settings</a></section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import breadcrumb, status_badge %}
+{% block content %}
+{{ breadcrumb([{'label':'Projects','href':url_for('dashboard')},{'label':project.name}]) }}
+<div class="page-heading">
+  <div><h1>{{ project.name }}</h1><p>{{ project.location }} · Project #{{ project_id }}</p></div>
+  <div>{{ status_badge(project.status) }}</div>
+</div>
+<section class="card" style="margin-bottom:1rem">
+  <div class="grid grid-3">
+    <div><span class="muted">Completion</span><div class="progress-row"><strong>{{ project.progress }}%</strong><div class="progress-track"><div class="progress-fill" style="width:{{ project.progress }}%"></div></div></div></div>
+    <div><span class="muted">Approved budget</span><p><strong>₹ {{ '{:,.0f}'.format(project.budget) }}</strong></p></div>
+    <div><span class="muted">Spent to date</span><p><strong>₹ {{ '{:,.0f}'.format(project.spent) }}</strong></p></div>
+  </div>
+</section>
+<nav class="tab-list" aria-label="Project sections">
+  {% for tab in ['sites','tasks','expenses','documents'] %}
+  <a class="tab-link" href="{{ url_for('project_tab', project_id=project_id, tab=tab) }}" hx-get="{{ url_for('project_tab', project_id=project_id, tab=tab) }}" hx-target="#project-tab-content" hx-swap="innerHTML" {% if loop.first %}aria-current="page"{% endif %}>{{ tab|title }}</a>
+  {% endfor %}
+</nav>
+<div id="project-tab-content" hx-get="{{ url_for('project_tab', project_id=project_id, tab='sites') }}" hx-trigger="load" hx-swap="innerHTML"></div>
+{% endblock %}

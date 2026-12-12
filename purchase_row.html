@@ -1,0 +1,7 @@
+<tr data-purchase-row>
+  <td data-label="Material"><label class="sr-only" for="description-{{ row_index }}">Material</label><input id="description-{{ row_index }}" name="description[]" value="{{ row.description if row is defined else '' }}" required placeholder="Material name"></td>
+  <td data-label="Quantity"><label class="sr-only" for="quantity-{{ row_index }}">Quantity</label><input id="quantity-{{ row_index }}" name="quantity[]" type="number" min="0" step="0.01" value="{{ row.quantity if row is defined else 1 }}" data-quantity required></td>
+  <td data-label="Unit"><label class="sr-only" for="unit-{{ row_index }}">Unit</label><select id="unit-{{ row_index }}" name="unit[]"><option {% if row is defined and row.unit == 'Bags' %}selected{% endif %}>Bags</option><option {% if row is defined and row.unit == 'kg' %}selected{% endif %}>kg</option><option {% if row is defined and row.unit == 'm³' %}selected{% endif %}>m³</option><option>Pieces</option></select></td>
+  <td data-label="Rate"><label class="sr-only" for="rate-{{ row_index }}">Rate per unit</label><input id="rate-{{ row_index }}" name="rate[]" type="number" min="0" step="0.01" value="{{ row.rate if row is defined else 0 }}" data-rate required></td>
+  <td data-label="Subtotal">₹ <span data-subtotal>0.00</span></td>
+</tr>

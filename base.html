@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Construction project operations workspace">
+  <title>{{ title|default('Construction operations') }} · Buildwise</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+{% set role = current_user.role %}
+{% set admin = role == 'company_administrator' %}
+<div class="app-shell">
+  <button class="drawer-backdrop" type="button" aria-label="Close navigation" data-drawer-close></button>
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark" aria-hidden="true">⌂</span><span class="brand-name">Buildwise</span></a>
+    <p class="nav-section">Workspace</p>
+    <nav>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="{{ url_for('dashboard') }}" {% if request.endpoint == 'dashboard' %}aria-current="page"{% endif %}><span class="nav-icon">▦</span><span class="nav-text">Dashboard</span></a></li>
+        {% if admin or role == 'project_manager' %}
+        <li><a class="nav-link" href="{{ url_for('project_detail', project_id=1) }}"><span class="nav-icon">◫</span><span class="nav-text">{% if role == 'project_manager' %}Assigned projects{% else %}Projects & sites{% endif %}</span></a></li>
+        {% endif %}
+        {% if admin or role in ['project_manager', 'site_supervisor'] %}
+        <li><a class="nav-link" href="{{ url_for('project_detail', project_id=1) if role == 'project_manager' else url_for('attendance') }}"><span class="nav-icon">✓</span><span class="nav-text">{% if role == 'site_supervisor' %}Daily operations{% elif role == 'project_manager' %}Tasks & assignments{% else %}Attendance{% endif %}</span></a></li>
+        {% endif %}
+        {% if admin or role in ['accountant', 'store_manager'] %}
+        <li><a class="nav-link" href="{{ url_for('purchase_form') }}"><span class="nav-icon">▤</span><span class="nav-text">{% if role == 'accountant' %}Purchases & expenses{% else %}Supplier purchases{% endif %}</span></a></li>
+        {% endif %}
+        {% if admin or role == 'store_manager' %}
+        <li><a class="nav-link" href="{{ url_for('stock_movement') }}"><span class="nav-icon">▣</span><span class="nav-text">Materials & inventory</span></a></li>
+        {% endif %}
+        {% if admin or role == 'site_supervisor' %}
+        <li><a class="nav-link" href="{{ url_for('inspections') }}"><span class="nav-icon">◇</span><span class="nav-text">Quality & safety</span></a></li>
+        {% endif %}
+        {% if admin or role == 'accountant' %}
+        <li><a class="nav-link" href="{{ url_for('reports') }}"><span class="nav-icon">▥</span><span class="nav-text">Reports</span></a></li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% if admin %}
+    <p class="nav-section">Administration</p>
+    <nav><ul class="nav-list">
+      <li><a class="nav-link" href="{{ url_for('company_profile') }}"><span class="nav-icon">⚙</span><span class="nav-text">Company profile</span></a></li>
+      <li><a class="nav-link" href="{{ url_for('users_roles') }}"><span class="nav-icon">♙</span><span class="nav-text">Users & roles</span></a></li>
+      <li><a class="nav-link" href="{{ url_for('admin_backup') }}"><span class="nav-icon">⤓</span><span class="nav-text">Backup & restore</span></a></li>
+    </ul></nav>
+    {% endif %}
+    <div class="sidebar-footer">Demo workspace<br>© Buildwise</div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <button class="icon-button mobile-menu-button" type="button" aria-label="Open navigation" data-drawer-toggle>☰</button>
+      <button class="icon-button hide-mobile" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" data-sidebar-collapse>☷</button>
+      <span class="company-pill">Northstar Construction</span>
+      <div class="search-box">
+        <label class="sr-only" for="global-search">Search projects, sites, and materials</label>
+        <input id="global-search" type="search" name="q" placeholder="Search projects, sites..." autocomplete="off" hx-get="{{ url_for('search') }}" hx-trigger="input changed delay:300ms, search" hx-target="#search-results" hx-indicator="#search-loading">
+        <div id="search-results" class="search-results" role="status"></div>
+      </div>
+      <span id="search-loading" class="htmx-indicator muted" aria-live="polite">Searching…</span>
+      <div class="topbar-spacer"></div>
+      <div class="popover">
+        <button class="icon-button" type="button" aria-label="Notifications, 3 alerts" aria-expanded="false">♢<span class="status status-warning">3</span></button>
+        <div class="popover-panel" hidden><strong>Notifications</strong><ul><li>Low stock: Cement below reorder point</li><li>Task due today: slab inspection</li><li>Equipment maintenance due tomorrow</li></ul></div>
+      </div>
+      <div>
+        <label class="sr-only" for="role-switcher">Preview role</label>
+        <select id="role-switcher" aria-label="Preview role" data-role-switch>
+          {% for role_key, role_name in roles.items() %}<option value="{{ role_key }}" {% if role_key == current_user.role %}selected{% endif %}>{{ role_name }}</option>{% endfor %}
+        </select>
+      </div>
+      <a class="icon-button hide-mobile" href="{{ url_for('login') }}" aria-label="Profile and sign out">AM</a>
+    </header>
+    <div class="toast-container" aria-live="polite">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}<div class="toast toast-{{ category }}">{{ message }}</div>{% endfor %}
+      {% endwith %}
+    </div>
+    <main class="main-content">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+</body>
+</html>

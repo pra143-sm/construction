@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create company · Buildwise</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+</head>
+<body>
+<main class="main-content" style="max-width:980px">
+  <a class="brand" style="color:var(--color-text);padding-left:0" href="{{ url_for('dashboard') }}"><span class="brand-mark" aria-hidden="true">⌂</span><span>Buildwise</span></a>
+  <div class="page-heading"><div><h1>Create your company workspace</h1><p>Set up your organization and primary administrator.</p></div></div>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="toast toast-{{ category }}" role="status">{{ message }}</div>{% endfor %}{% endwith %}
+  <form method="post" class="stack">
+    <section class="card">
+      <h2 class="card-title">1. Company details</h2>
+      <div class="form-grid">
+        <div class="field"><label for="company">Company name <span class="required">*</span></label><input id="company" name="company" required autocomplete="organization" placeholder="Your construction company"></div>
+        <div class="field"><label for="industry">Company type <span class="required">*</span></label><select id="industry" name="industry" required><option value="">Choose one</option><option>General contractor</option><option>Construction firm</option><option>Developer</option><option>Other</option></select></div>
+        <div class="field"><label for="country">Country <span class="required">*</span></label><input id="country" name="country" required autocomplete="country-name" placeholder="Country"></div>
+        <div class="field"><label for="company-email">Company email <span class="required">*</span></label><input id="company-email" name="company_email" type="email" required autocomplete="email" placeholder="office@company.com"></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2 class="card-title">2. Primary administrator</h2>
+      <div class="form-grid">
+        <div class="field"><label for="admin-name">Full name <span class="required">*</span></label><input id="admin-name" name="admin_name" required autocomplete="name" placeholder="Your name"></div>
+        <div class="field"><label for="admin-email">Work email <span class="required">*</span></label><input id="admin-email" name="admin_email" type="email" required autocomplete="email" placeholder="you@company.com"></div>
+        <div class="field"><label for="new-password">Password <span class="required">*</span></label><input id="new-password" name="password" type="password" required minlength="12" autocomplete="new-password" aria-describedby="password-help"><small id="password-help" class="help-text">Use at least 12 characters. Avoid a password you use elsewhere.</small></div>
+        <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Include country code"></div>
+      </div>
+    </section>
+    <div class="form-actions"><button class="button button-primary" type="submit">Create workspace</button><a class="button button-secondary" href="{{ url_for('login') }}">I already have an account</a></div>
+    <p class="help-text">This sample form does not create an account. Add server-side validation, secure password storage, and consent terms before production.</p>
+  </form>
+</main>
+</body>
+</html>

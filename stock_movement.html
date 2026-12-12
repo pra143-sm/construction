@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import breadcrumb %}
+{% block content %}
+{{ breadcrumb([{'label':'Dashboard','href':url_for('dashboard')},{'label':'Inventory'},{'label':'Stock movement'}]) }}
+<div class="page-heading"><div><h1>Record stock movement</h1><p>Check available stock before recording an issue or transfer.</p></div></div>
+<form class="card stack" method="post">
+  <div class="form-grid">
+    <div class="field"><label for="material">Material <span class="required">*</span></label><select id="material" name="material" required hx-get="{{ url_for('check_stock') }}" hx-trigger="change, input changed delay:250ms from:#quantity" hx-include="#movement,#quantity" hx-target="#stock-check" hx-swap="innerHTML"><option value="">Choose material</option>{% for name, item in materials.items() %}<option value="{{ name }}">{{ name }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="movement">Movement type <span class="required">*</span></label><select id="movement" name="movement" required hx-get="{{ url_for('check_stock') }}" hx-trigger="change" hx-include="#material,#quantity" hx-target="#stock-check" hx-swap="innerHTML"><option value="">Choose movement</option><option>Receipt</option><option>Issue</option><option>Return</option><option>Transfer</option></select></div>
+    <div class="field"><label for="quantity">Quantity <span class="required">*</span></label><input id="quantity" name="quantity" type="number" min="0.01" step="0.01" required placeholder="Enter quantity" hx-get="{{ url_for('check_stock') }}" hx-trigger="input changed delay:250ms" hx-include="#material,#movement" hx-target="#stock-check" hx-swap="innerHTML"></div>
+    <div class="field"><label for="destination">Site / destination</label><input id="destination" name="destination" placeholder="e.g. North site"></div>
+  </div>
+  <div id="stock-check" aria-live="polite" hx-get="{{ url_for('check_stock') }}" hx-trigger="load" hx-swap="innerHTML"></div>
+  <div class="field"><label for="notes">Notes</label><textarea id="notes" name="notes" placeholder="Add a note if needed"></textarea></div>
+  <div class="form-actions"><button id="stock-movement-submit" class="button button-primary" type="submit">Save movement</button></div>
+</form>
+{% endblock %}

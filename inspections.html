@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import breadcrumb %}
+{% block content %}
+{{ breadcrumb([{'label':'Dashboard','href':url_for('dashboard')},{'label':'North site'},{'label':'Inspections'}]) }}
+<div class="page-heading"><div><h1>Quality & safety inspection</h1><p>Record the observation and the action needed to resolve it.</p></div></div>
+<form class="card stack" method="post">
+  <div class="form-grid">
+    <div class="field"><label for="inspection-type">Inspection type <span class="required">*</span></label><select id="inspection-type" name="inspection_type" required><option value="">Choose type</option><option>Quality</option><option>Safety</option></select></div>
+    <div class="field"><label for="status">Corrective action status <span class="required">*</span></label><select id="status" name="status" required><option>Open</option><option>In Review</option><option>Resolved</option></select></div>
+    <div class="field field-full"><label for="observation">Observation notes <span class="required">*</span></label><textarea id="observation" name="observation" required placeholder="Describe what you observed, where it happened, and any immediate risk."></textarea></div>
+    <div class="field field-full"><label for="action">Corrective action</label><textarea id="action" name="action" placeholder="What should be done, and who should follow up?"></textarea></div>
+  </div>
+  <div class="form-actions"><button class="button button-primary" type="submit">Save inspection</button></div>
+</form>
+{% endblock %}

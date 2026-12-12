@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import breadcrumb %}
+{% block content %}
+{{ breadcrumb([{'label':'Dashboard','href':url_for('dashboard')},{'label':'Purchases'},{'label':'New purchase'}]) }}
+<div class="page-heading"><div><h1>Record supplier purchase</h1><p>Enter the supplier and material details. You can add multiple items.</p></div></div>
+<form class="card" method="post">
+  <div class="form-grid">
+    <div class="field"><label for="supplier">Supplier <span class="required">*</span></label><select id="supplier" name="supplier" required><option value="">Choose a supplier</option><option>Acme Building Supplies</option><option>Western Steel Traders</option></select></div>
+    <div class="field"><label for="purchase-date">Purchase date <span class="required">*</span></label><input id="purchase-date" type="date" name="date" value="{{ today }}" required></div>
+    <div class="field field-full"><label for="reference">Reference number</label><input id="reference" name="reference" placeholder="Supplier invoice or reference"></div>
+  </div>
+  <h2 class="card-title" style="margin-top:1.5rem">Line items</h2>
+  <div class="table-wrap">
+    <table class="mobile-cards">
+      <thead><tr><th>Material</th><th>Quantity</th><th>Unit</th><th>Rate</th><th>Subtotal</th></tr></thead>
+      <tbody id="purchase-rows">
+        {% for row in rows %}{% set row_index = loop.index %}{% include "partials/purchase_row.html" %}{% endfor %}
+      </tbody>
+      <tfoot><tr><th colspan="4">Grand total</th><th>₹ <span data-grand-total>0.00</span></th></tr></tfoot>
+    </table>
+  </div>
+  <button class="button button-secondary" type="button" hx-get="{{ url_for('add_purchase_row') }}" hx-vals='js:{"index": document.querySelectorAll("[data-purchase-row]").length + 1}' hx-target="#purchase-rows" hx-swap="beforeend">＋ Add material row</button>
+  <div class="form-actions"><button class="button button-primary" type="submit">Save purchase</button><a class="button button-secondary" href="{{ url_for('dashboard') }}">Cancel</a></div>
+</form>
+{% endblock %}

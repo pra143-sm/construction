@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import kpi_card, status_badge %}
+{% block content %}
+<div class="page-heading">
+  <div><h1>Good morning, {{ current_user.name.split(' ')[0] }}</h1><p>Your construction operations at a glance.</p></div>
+  <div class="form-actions">
+    {% if current_user.role in ['company_administrator', 'project_manager'] %}<a class="button button-primary" href="{{ url_for('project_detail', project_id=1) }}">＋ New project</a>{% endif %}
+    {% if current_user.role == 'accountant' %}<a class="button button-primary" href="{{ url_for('purchase_form') }}">＋ Log expense</a>{% endif %}
+    {% if current_user.role == 'store_manager' %}<a class="button button-primary" href="{{ url_for('stock_movement') }}">＋ Record stock issue</a>{% endif %}
+    {% if current_user.role == 'site_supervisor' %}<a class="button button-primary" href="{{ url_for('attendance') }}">＋ Mark attendance</a>{% endif %}
+  </div>
+</div>
+<section class="grid grid-4" aria-label="Key performance indicators">
+  {% if current_user.role in ['company_administrator', 'project_manager'] %}{{ kpi_card('Active projects', '08', '2 starting this month', '◫') }}{% endif %}
+  {% if current_user.role in ['company_administrator', 'project_manager', 'site_supervisor'] %}{{ kpi_card('Tasks due / overdue', '12', '3 need attention', '✓') }}{% endif %}
+  {% if current_user.role in ['company_administrator', 'accountant'] %}{{ kpi_card('Monthly expenses', '₹ 18.4L', 'Within planned budget', '₹') }}{% endif %}
+  {% if current_user.role in ['company_administrator', 'store_manager'] %}{{ kpi_card('Low-stock alerts', '04', 'Review replenishment', '▣') }}{% endif %}
+  {% if current_user.role == 'site_supervisor' %}{{ kpi_card('Today’s attendance', '42 / 46', '4 workers not marked', '◉') }}{% endif %}
+  {% if current_user.role == 'store_manager' %}{{ kpi_card('Stock movements', '26', 'This week', '⇄') }}{% endif %}
+</section>
+<section class="content-grid" style="margin-top:1rem">
+  <article class="card">
+    <h2 class="card-title">Project progress</h2>
+    <div class="progress-row"><div class="progress-meta"><span>Metro Phase II</span><strong>64%</strong></div><div class="progress-track" role="progressbar" aria-label="Metro Phase II progress" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:64%"></div></div><small class="muted">Pune, Maharashtra · Due 30 Sep 2026</small></div>
+    <div class="progress-row"><div class="progress-meta"><span>Riverside Residences</span><strong>38%</strong></div><div class="progress-track" role="progressbar" aria-label="Riverside Residences progress" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:38%"></div></div><small class="muted">Mumbai, Maharashtra · Due 15 Dec 2026</small></div>
+    <a href="{{ url_for('project_detail', project_id=1) }}">View project details →</a>
+  </article>
+  <article class="card">
+    <h2 class="card-title">Budget vs. actual</h2>
+    <div class="progress-row"><div class="progress-meta"><span>Planned</span><strong>₹ 24.0M</strong></div><div class="progress-track"><div class="progress-fill" style="width:100%;background:#cbd5e1"></div></div></div>
+    <div class="progress-row"><div class="progress-meta"><span>Spent to date</span><strong>₹ 15.6M</strong></div><div class="progress-track"><div class="progress-fill" style="width:65%;background:#c2410c"></div></div></div>
+    <p class="muted">65% of the approved budget has been used.</p>
+  </article>
+</section>
+<section class="grid grid-2" style="margin-top:1rem">
+  <article class="card">
+    <h2 class="card-title">Recent site observations</h2>
+    <ul class="feed-list">
+      <li class="feed-item"><strong>Safety inspection completed</strong><p class="muted">North site · 25 minutes ago</p>{{ status_badge('In Review') }}</li>
+      <li class="feed-item"><strong>Concrete pour scheduled</strong><p class="muted">Metro Phase II · Today, 2:30 PM</p>{{ status_badge('In Progress') }}</li>
+      <li class="feed-item"><strong>Material request needs review</strong><p class="muted">Cement · 3 hours ago</p>{{ status_badge('Open') }}</li>
+    </ul>
+  </article>
+  <article class="card">
+    <h2 class="card-title">Quick actions</h2>
+    <div class="stack">
+      {% if current_user.role in ['company_administrator', 'project_manager'] %}<a class="button button-secondary" href="{{ url_for('project_detail', project_id=1) }}">Open assigned project</a>{% endif %}
+      {% if current_user.role in ['company_administrator', 'site_supervisor'] %}<a class="button button-secondary" href="{{ url_for('attendance') }}">Record site attendance</a><a class="button button-secondary" href="{{ url_for('inspections') }}">Start an inspection</a>{% endif %}
+      {% if current_user.role in ['company_administrator', 'accountant', 'store_manager'] %}<a class="button button-secondary" href="{{ url_for('purchase_form') }}">Record supplier purchase</a>{% endif %}
+      {% if current_user.role in ['company_administrator', 'store_manager'] %}<a class="button button-secondary" href="{{ url_for('stock_movement') }}">Record stock movement</a>{% endif %}
+      {% if current_user.role in ['company_administrator', 'accountant'] %}<a class="button button-secondary" href="{{ url_for('reports') }}">View reports</a>{% endif %}
+    </div>
+  </article>
+</section>
+{% endblock %}

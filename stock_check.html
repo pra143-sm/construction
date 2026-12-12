@@ -1,0 +1,11 @@
+{% if material %}
+  {% if needs_stock %}
+    <div class="notice notice-danger" role="alert">Not enough {{ material_name }} available. There are {{ available }} {{ material.unit }} in stock; reduce the quantity or receive more stock first.</div>
+  {% else %}
+    <div class="notice" role="status">Available: <strong>{{ available }} {{ material.unit }}</strong>{% if movement in ['Issue','Transfer'] %}. This movement will leave {{ (available - quantity)|round(2) }} {{ material.unit }}.{% endif %}</div>
+  {% endif %}
+{% elif material_name %}
+  <div class="notice notice-warning" role="status">Choose a material from the list to check its available quantity.</div>
+{% else %}
+  <div class="notice" role="status">Select a material and movement type to check stock.</div>
+{% endif %}

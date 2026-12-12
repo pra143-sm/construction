@@ -1,0 +1,11 @@
+<section class="card" aria-live="polite">
+  {% if tab == 'sites' %}
+    <h2 class="card-title">Project sites</h2><p>North site · Pune, Maharashtra</p>
+  {% elif tab == 'tasks' %}
+    <h2 class="card-title">Project tasks</h2><p>Foundation inspection · In progress · Due today</p>
+  {% elif tab == 'expenses' %}
+    <h2 class="card-title">Project expenses</h2><p>Current expenditure: ₹ 15.6M</p>
+  {% else %}
+    <h2 class="card-title">Project documents</h2><p>Approved drawings and project files will appear here.</p>
+  {% endif %}
+</section>
